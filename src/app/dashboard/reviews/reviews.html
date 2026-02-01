@@ -1,0 +1,63 @@
+<section id="reviews-section" class="content-section active">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <h1>Reviews</h1>
+        <div class="breadcrumb">
+          <a href="#">Home</a>
+          <span>/</span>
+          <span>Reviews</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Recent Reviews</h3>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Comment</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (review of reviewsData; track review) {
+            <tr>
+              <td>{{ review.user.name }}</td>
+
+              <td>{{ review.message }}</td>
+              <td>{{ review.createdAt | date }}</td>
+              <td>
+                @if (review.status === 'refused') {
+                  <span class="badge badge-danger">{{ review.status }}</span>
+                } @else if (review.status === 'pending') {
+                  <span class="badge badge-warning">{{ review.status }}</span>
+                } @else {
+                  <span class="badge badge-success">{{ review.status }}</span>
+                }
+              </td>
+              <td>
+                <div class="table-actions">
+                  <button class="action-btn edit" (click)="accept(review._id)">
+                    Accept
+                  </button>
+                  <button class="action-btn delete" (click)="refused(review._id)">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

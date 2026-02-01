@@ -1,0 +1,68 @@
+<section id="purchases-section" class="content-section active">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <h1>Purchases</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Purchase History</h3>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Invoice #</th>
+            <th>Quantity</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (purchase of purchasesData; track purchase) {
+            <tr>
+              <td class="invoice-number">{{ purchase._id | slice: 0 : 9 }}</td>
+              <td>{{ purchase.units }} units</td>
+              <td class="purchase-amount">{{ purchase.totalPrice | currency }}</td>
+              <td class="purchase-date">{{ purchase.purchasedAt | date }}</td>
+              <td>
+                @if (!purchase.returnRequest.isRequested) {
+                  {{ purchase.status }}
+                }
+                @if (
+                  purchase.returnRequest.isRequested && purchase.returnRequest.status === 'pending'
+                ) {
+                  <span class="badge-danger">Returned Request</span>
+                } @else if (
+                  purchase.returnRequest.isRequested && purchase.returnRequest.status === 'approved'
+                ) {
+                  <span class="badge-success">Returned Approved</span>
+                } @else if (
+                  purchase.returnRequest.isRequested && purchase.returnRequest.status === 'rejected'
+                ) {
+                  <span class="badge-danger">Returned Rejected</span>
+                }
+              </td>
+              <td>
+                <div class="table-actions">
+                  <button class="action-btn edit" (click)="editOrderStatus(purchase._id)">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="action-btn" (click)="cancelOrder(purchase._id)">
+                    <i class="fa-regular fa-rectangle-xmark"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

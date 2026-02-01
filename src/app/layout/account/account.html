@@ -1,0 +1,18 @@
+<!-- Account Container -->
+<div class="account-container">
+  <div class="account-header">
+    <h1>My Account</h1>
+    <p style="color: var(--text-muted)">Manage your profile, orders, and preferences</p>
+  </div>
+
+  <div class="account-layout">
+    <app-account-aside></app-account-aside>
+
+    <!-- Account Content -->
+    <main class="account-content">
+      <div class="section-card">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+  </div>
+</div>

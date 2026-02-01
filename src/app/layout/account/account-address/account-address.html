@@ -1,0 +1,35 @@
+<!-- Addresses Section -->
+<div class="account-section" id="addresses">
+  <div class="section-card">
+    <div class="section-header">
+      <h2 class="section-title">Saved Addresses</h2>
+      <button class="btn btn-primary">Add New Address</button>
+    </div>
+
+    <div class="addresses-grid">
+      @for (address of profileData.addresses; track address) {
+        <div class="address-card" [class.default]="address.isDefault">
+          @if (address.isDefault) {
+            <span class="default-badge">Default</span>
+          }
+
+          <h4>{{ address.addressType }}</h4>
+          <p>{{ address.governorate }}</p>
+          <p>{{ address.city }}</p>
+          <p>{{ address.street }}</p>
+
+          <div class="address-actions">
+            <button class="address-btn" (click)="openEdit(address)">Edit</button>
+            <button (click)="deleteAddress(address._id)" class="address-btn">Delete</button>
+          </div>
+        </div>
+      }
+      <div class="add-address-card" (click)="openAdd()">
+        <i class="fas fa-plus"></i>
+        <h4>Add New Address</h4>
+      </div>
+    </div>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

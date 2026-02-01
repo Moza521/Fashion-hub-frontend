@@ -1,0 +1,96 @@
+<section id="product-details-section" class="content-section">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <button class="back-btn-inline" routerLink="/dashboard/categories">
+          <i class="fas fa-arrow-left"></i>
+          <span>Back to Categories</span>
+        </button>
+        <h1>Create Category</h1>
+        <div class="breadcrumb">
+          <a routerLink="/dashboard">Home</a>
+          <span>/</span>
+          <a routerLink="/dashboard/categories">Categories</a>
+          <span>/</span>
+          <span>Create Category</span>
+        </div>
+      </div>
+      <div class="header-actions-inline">
+        <button class="btn btn-secondary" (click)="onAddCategory()">Add Category</button>
+      </div>
+    </div>
+  </div>
+  <form [formGroup]="myForm">
+    <div class="product-details-grid">
+      <!-- Left Column -->
+      <div class="product-details-left">
+        <!-- Product Image Section -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <i class="fas fa-image"></i>
+              Category Image
+            </h3>
+          </div>
+          <div style="padding: var(--spacing-lg)">
+            <div class="product-image-display-inline">
+              <div class="image-placeholder-inline">
+                @if (imagePreview) {
+                  <img [src]="imagePreview" alt="Preview" />
+                } @else {
+                  <i
+                    class="fas fa-cloud-upload-alt"
+                    style="font-size: 3rem; color: var(--text-muted)"
+                  ></i>
+                }
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-primary"
+                (click)="fileInput.click()"
+                style="width: 100%; margin-top: var(--spacing-md)"
+              >
+                <i class="fas fa-upload"></i> Update Image
+              </button>
+
+              <input
+                #fileInput
+                type="file"
+                accept="image/*"
+                (change)="onFileChange($event)"
+                style="display: none"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="product-details-right">
+        <!-- Basic Information -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <i class="fas fa-info-circle"></i>
+              Basic Information
+            </h3>
+          </div>
+          <div style="padding: var(--spacing-lg)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Category Name <span style="color: #ef4444">*</span></label>
+                <input
+                  type="text"
+                  id="productNameInline"
+                  placeholder="Enter product name"
+                  formControlName="name"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>

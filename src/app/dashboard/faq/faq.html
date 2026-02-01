@@ -1,0 +1,56 @@
+<section id="faq-section" class="content-section active">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <h1>Manage FAQ</h1>
+        <div class="breadcrumb">
+          <a href="#">Home</a>
+          <span>/</span>
+          <span>FAQ</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" routerLink="/dashboard/addFAQ">
+        <i class="fas fa-plus"></i>
+        Add New Question
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">All Questions</h3>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Question</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (Faq of FaqData; track Faq) {
+            <tr>
+              <td>
+                <strong>{{ Faq.question }}</strong>
+              </td>
+              <td><span class="badge badge-success">Active</span></td>
+              <td>
+                <div class="table-actions">
+                  <button class="action-btn edit" (click)="editQuestion(Faq._id)">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="action-btn delete" (click)="deleteQuestion(Faq._id)">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

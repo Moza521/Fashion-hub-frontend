@@ -1,0 +1,72 @@
+<nav class="navbar" id="navbar">
+  <div class="navbar-container">
+    <a routerLink="home" class="navbar-logo">FashionHub</a>
+
+    <ul class="navbar-menu" id="navbarMenu">
+      <li><a routerLink="home" routerLinkActive="active">Home</a></li>
+      @for (category of myCategory; track category) {
+        @if (category.name === 'Men') {
+          <li>
+            <a [routerLink]="'/' + category._id + '/products'" routerLinkActive="active">{{
+              category.name
+            }}</a>
+          </li>
+        } @else if (category.name === 'Women') {
+          <li>
+            <a [routerLink]="'/' + category._id + '/products'" routerLinkActive="active">{{
+              category.name
+            }}</a>
+          </li>
+        }
+      }
+      <li><a routerLink="about" routerLinkActive="active">About</a></li>
+      <li><a routerLink="contact" routerLinkActive="active">Contact</a></li>
+      <li><a routerLink="account" routerLinkActive="active">Account</a></li>
+    </ul>
+
+    <div class="navbar-actions">
+      <div class="search-box">
+        <i class="fas fa-search search-icon"></i>
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Search products..."
+          #searchInput
+          (input)="onSearch(searchInput.value)"
+        />
+      </div>
+
+      @if (name === '') {
+        <a class="cart-icon" [routerLink]="['/cart']" [queryParams]="{ guestId: guestId }">
+          <i class="fas fa-shopping-cart"></i>
+          @if (cartDate.items.length == 0) {
+            <span class="cart-count" id="cartCount">0</span>
+          } @else {
+            <span class="cart-count" id="cartCount">{{ cartDate.items.length }}</span>
+          }
+        </a>
+      } @else {
+        <a class="cart-icon" [routerLink]="['/cart']" [queryParams]="{ userId: id }">
+          <i class="fas fa-shopping-cart"></i>
+          @if (cartDate.items.length == 0) {
+            <span class="cart-count" id="cartCount">0</span>
+          } @else {
+            <span class="cart-count" id="cartCount">{{ cartDate.items.length }}</span>
+          }
+        </a>
+      }
+
+      @if (name === '') {
+        <a routerLink="login" class="btn btn-primary">Login</a>
+      } @else {
+        <button (click)="logout()" class="btn btn-primary">Logout</button>
+      }
+
+      <div class="mobile-menu-toggle" id="mobileMenuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+</nav>

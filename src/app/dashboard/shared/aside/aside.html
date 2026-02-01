@@ -1,0 +1,112 @@
+<aside class="sidebar" id="sidebar">
+  <!-- Sidebar Header -->
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="navbar-logo">
+        <i class="fas fa-store"></i>
+      </div>
+      <div class="logo-text">
+        <h2><a routerLink="" class="navbar-logo">FashionHub</a></h2>
+        <p>Admin Dashboard</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar-nav">
+    <!-- Dashboard Section -->
+    <div class="nav-section">
+      <div class="nav-section-title">Main</div>
+      <div class="nav-item">
+        <a routerLink="home" routerLinkActive="active" class="nav-link" data-section="dashboard">
+          <i class="nav-icon fas fa-home"></i>
+          <span>Dashboard</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Products Section -->
+    <div class="nav-section">
+      <div class="nav-section-title">Product Management</div>
+      <div class="nav-item">
+        <a
+          routerLink="categories"
+          class="nav-link"
+          routerLinkActive="active"
+          data-section="categories"
+        >
+          <i class="nav-icon fas fa-folder-tree"></i>
+          <span>Categories</span>
+        </a>
+      </div>
+      <div class="nav-item">
+        <a routerLink="products" routerLinkActive="active" class="nav-link" data-section="products">
+          <i class="nav-icon fas fa-shirt"></i>
+          <span>Products</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Sales Section -->
+    <div class="nav-section">
+      <div class="nav-section-title">Sales</div>
+      <div class="nav-item">
+        <a
+          routerLink="purchases"
+          routerLinkActive="active"
+          class="nav-link"
+          data-section="purchases"
+        >
+          <i class="nav-icon fas fa-shopping-bag"></i>
+          <span>Purchases</span>
+        </a>
+      </div>
+      <div class="nav-item">
+        <a routerLink="cart" routerLinkActive="active" class="nav-link" data-section="cart">
+          <i class="nav-icon fas fa-shopping-cart"></i>
+          <span>Shopping Cart</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Users Section -->
+    <div class="nav-section">
+      <div class="nav-section-title">Users</div>
+      <div class="nav-item">
+        <a routerLink="users" routerLinkActive="active" class="nav-link" data-section="users">
+          <i class="nav-icon fas fa-users"></i>
+          <span>Users</span>
+        </a>
+      </div>
+      <div class="nav-item">
+        <a routerLink="reviews" routerLinkActive="active" class="nav-link" data-section="reviews">
+          <i class="nav-icon fas fa-star"></i>
+          <span>Reviews</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Pages Section -->
+    <div class="nav-section">
+      <div class="nav-section-title">Pages Management</div>
+      <div class="nav-item">
+        <a routerLink="about" routerLinkActive="active" class="nav-link" data-section="about">
+          <i class="nav-icon fas fa-info-circle"></i>
+          <span>About Us</span>
+        </a>
+      </div>
+      <div class="nav-item">
+        <a routerLink="contact" routerLinkActive="active" class="nav-link" data-section="contact">
+          <i class="nav-icon fas fa-envelope"></i>
+          <span>Contact Us</span>
+        </a>
+      </div>
+      <div class="nav-item">
+        <a routerLink="FAQ" routerLinkActive="active" class="nav-link" data-section="faq">
+          <i class="nav-icon fas fa-question-circle"></i>
+          <span>FAQ</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+</aside>

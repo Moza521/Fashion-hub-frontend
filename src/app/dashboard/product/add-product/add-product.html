@@ -1,0 +1,195 @@
+<section id="add-product-section" class="content-section">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <button class="back-btn-inline" routerLink="/dashboard/products">
+          <i class="fas fa-arrow-left"></i>
+          <span>Back to Products</span>
+        </button>
+        <h1>Add New Product</h1>
+        <div class="breadcrumb">
+          <a routerLink="/dashboard">Home</a>
+          <span>/</span>
+          <a routerLink="/dashboard/products">Products</a>
+          <span>/</span>
+          <span>Add Product</span>
+        </div>
+      </div>
+      <div class="header-actions-inline">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          (click)="onAddProduct()"
+          [disabled]="myForm.invalid"
+        >
+          <i class="fas fa-plus"></i>
+          Create Product
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <form [formGroup]="myForm">
+    <div class="product-details-grid">
+      <div class="product-details-left">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-image"></i> Product Image</h3>
+          </div>
+          <div style="padding: var(--spacing-lg)">
+            <div class="product-image-display-inline">
+              <div class="image-placeholder-inline">
+                @if (imagePreview) {
+                  <img [src]="imagePreview" alt="Preview" />
+                } @else {
+                  <i
+                    class="fas fa-cloud-upload-alt"
+                    style="font-size: 3rem; color: var(--text-muted)"
+                  ></i>
+                }
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-secondary"
+                (click)="fileInput.click()"
+                style="width: 100%; margin-top: var(--spacing-md)"
+              >
+                <i class="fas fa-upload"></i> Upload Image
+              </button>
+
+              <input
+                #fileInput
+                type="file"
+                (change)="onFileChange($event)"
+                accept="image/*"
+                style="display: none"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-dollar-sign"></i> Pricing & Stock</h3>
+          </div>
+          <div style="padding: var(--spacing-lg)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Price ($) <span style="color: #ef4444">*</span></label>
+                <input
+                  type="number"
+                  placeholder="0.00"
+                  step="0.01"
+                  min="0"
+                  formControlName="price"
+                />
+              </div>
+              <div class="form-group">
+                <label>Stock Quantity <span style="color: #ef4444">*</span></label>
+                <input type="number" placeholder="0" min="0" formControlName="stock" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-details-right">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-info-circle"></i> Basic Information</h3>
+          </div>
+          <div style="padding: var(--spacing-lg)">
+            <div class="form-group">
+              <label>Product Name <span style="color: #ef4444">*</span></label>
+              <input type="text" placeholder="e.g. Summer T-Shirt" formControlName="name" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Category <span style="color: #ef4444">*</span></label>
+                <select formControlName="category">
+                  <option value="" disabled selected>Select Category</option>
+                  @for (cat of categoryData; track cat._id) {
+                    <option [value]="cat._id">{{ cat.name }}</option>
+                  }
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Subcategory</label>
+                <select formControlName="subCategory">
+                  <option value="" disabled selected>Select Subcategory</option>
+                  @for (sub of subCategoryData; track sub._id) {
+                    <option [value]="sub._id">{{ sub.name }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              <textarea
+                rows="4"
+                placeholder="Describe your product..."
+                formControlName="description"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div
+            class="card-header"
+            style="display: flex; justify-content: space-between; align-items: center"
+          >
+            <h3 class="card-title"><i class="fas fa-layer-group"></i> Product Variants</h3>
+            <button type="button" class="btn btn-sm btn-secondary" (click)="addVariant()">
+              <i class="fas fa-plus"></i> Add Variant
+            </button>
+          </div>
+
+          <div style="padding: var(--spacing-lg)" formArrayName="variants">
+            @for (variant of variants.controls; track $index) {
+              <div
+                [formGroupName]="$index"
+                class="variant-row"
+                style="display: flex; gap: 10px; margin-bottom: 15px; align-items: flex-end"
+              >
+                <div class="form-group" style="flex: 2">
+                  <label>Color</label>
+                  <input
+                    type="text"
+                    formControlName="color"
+                    placeholder="e.g. Red"
+                    class="form-control"
+                  />
+                </div>
+                <div class="form-group" style="flex: 1">
+                  <label>Size</label>
+                  <input type="text" formControlName="size" placeholder="XL" class="form-control" />
+                </div>
+                <div class="form-group" style="flex: 1">
+                  <label>Qty</label>
+                  <input type="number" formControlName="numOfStock" class="form-control" />
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-danger"
+                  (click)="removeVariant($index)"
+                  style="height: 40px"
+                >
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            }
+
+            @if (variants.length === 0) {
+              <div class="text-center" style="color: var(--text-muted); padding: 20px">
+                No variants added. Click "Add Variant" to start.
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>

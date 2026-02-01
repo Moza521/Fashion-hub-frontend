@@ -1,0 +1,15 @@
+<section class="section" style="background: var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-subtitle">Search Result</p>
+    </div>
+
+    <div class="product-grid" id="newArrivalsWomen">
+      @if (products) {
+        @for (product of products; track product) {
+          <app-product [myProducts]="product"></app-product>
+        }
+      }
+    </div>
+  </div>
+</section>

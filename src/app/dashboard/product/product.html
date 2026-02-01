@@ -1,0 +1,156 @@
+<section id="products-section" class="content-section active">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <h1>Products</h1>
+        <div class="breadcrumb">
+          <a href="#">Home</a>
+          <span>/</span>
+          <span>Products</span>
+        </div>
+      </div>
+      <button routerLink="/dashboard/addProduct" class="btn btn-primary">
+        <i class="fas fa-plus"></i>
+        Add New Product
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">All Products</h3>
+      <div class="card-actions">
+        @if (selectedSlugs.length > 0) {
+          <button class="btn btn-primary btn-sm" (click)="updateSelectedProducts()">
+            Selected Product ({{ selectedSlugs.length }})
+          </button>
+        }
+        <button
+          class="btn btn-secondary btn-sm"
+          [class.btn-primary]="currentFilter === 'all'"
+          (click)="currentFilter = 'all'; getAll()"
+        >
+          Active Product
+        </button>
+        <button
+          class="btn btn-secondary btn-sm"
+          [class.btn-primary]="currentFilter === 'unActive'"
+          (click)="currentFilter = 'unActive'; getUnActive()"
+        >
+          UnActive Product
+        </button>
+        <button class="btn btn-secondary btn-sm" (click)="updateAllSeason()">Change Season</button>
+        <form [formGroup]="myForm" class="form-group">
+          <select formControlName="category">
+            <option value="" selected>All Category</option>
+            @for (cat of categoryData; track cat) {
+              <option [value]="cat._id">{{ cat.name }}</option>
+            }
+          </select>
+        </form>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>
+              <input
+                type="checkbox"
+                (change)="toggleAll($event)"
+                [checked]="selectedSlugs.length === productsData.length && productsData.length > 0"
+              />
+            </th>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of productsData; track product) {
+            <tr [class.selected-row]="isSelected(product.slug)">
+              <td>
+                <input
+                  type="checkbox"
+                  [checked]="isSelected(product.slug)"
+                  (change)="toggleSelection(product.slug)"
+                />
+              </td>
+              <td>
+                <div class="product-item">
+                  <div class="product-image">
+                    <img [src]="staticURL + product.imgURI" [alt]="product.name" />
+                  </div>
+                  <div class="product-info">
+                    <h4>{{ product.name }}</h4>
+                  </div>
+                </div>
+              </td>
+              <td>{{ product.category.name }}</td>
+              <td class="product-price">${{ product.price }}</td>
+              <td>{{ product.stock }}</td>
+              @if (product.stock >= 10) {
+                <td><span class="badge badge-success">In Stock</span></td>
+              } @else if (product.stock < 10 && product.stock > 0) {
+                <td><span class="badge badge-warning">Low Stock</span></td>
+              } @else if (product.stock === 0) {
+                <td><span class="badge badge-danger">Out Of Stock</span></td>
+              }
+              <td>
+                <div class="table-actions">
+                  <button class="action-btn" (click)="edit(product)">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button (click)="deletedProduct(product.slug)" class="action-btn delete">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                  <button class="action-btn" (click)="changeStatus(product.slug)">
+                    <i
+                      class="fas"
+                      [class.fa-eye]="product.isActive"
+                      [class.fa-eye-slash]="!product.isActive"
+                    ></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination-wrapper">
+      <p class="results-count">
+        Showing <strong>{{ productsData.length }}</strong> of
+        <strong>{{ paginationInfo.totalProducts }}</strong> Products
+      </p>
+
+      <div class="pagination-controls">
+        <button
+          class="btn-nav"
+          (click)="getAll(paginationInfo.currentPage - 1)"
+          [disabled]="paginationInfo.currentPage === 1"
+        >
+          <i class="arrow-left"></i> Previous
+        </button>
+
+        <div class="page-numbers">
+          <span class="current-page">{{ paginationInfo.currentPage }}</span>
+          <span class="divider">/</span>
+          <span class="total-pages">{{ paginationInfo.totalPages }}</span>
+        </div>
+
+        <button
+          class="btn-nav"
+          (click)="getAll(paginationInfo.currentPage + 1)"
+          [disabled]="paginationInfo.currentPage === paginationInfo.totalPages"
+        >
+          Next <i class="arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

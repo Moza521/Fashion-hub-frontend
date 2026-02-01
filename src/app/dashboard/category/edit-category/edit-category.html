@@ -1,0 +1,131 @@
+<section id="product-details-section" class="content-section">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <button class="back-btn-inline" routerLink="/dashboard/categories">
+          <i class="fas fa-arrow-left"></i>
+          <span>Back to Categories</span>
+        </button>
+        <h1>Category Details</h1>
+        <div class="breadcrumb">
+          <a routerLink="/dashboard">Home</a>
+          <span>/</span>
+          <a routerLink="/dashboard/categories">Categories</a>
+          <span>/</span>
+          <span>Category Details</span>
+        </div>
+      </div>
+      <div class="header-actions-inline">
+        <button class="btn btn-secondary" (click)="onSaveUpdate()">
+          <i class="fas fa-save"></i>
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+  <form [formGroup]="myForm">
+    <div class="product-details-grid">
+      <!-- Left Column -->
+      <div class="product-details-left">
+        <!-- Product Image Section -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <i class="fas fa-image"></i>
+              Category Image
+            </h3>
+          </div>
+          <div style="padding: var(--spacing-lg)">
+            <div class="product-image-display-inline">
+              <div class="image-placeholder-inline">
+                <img [src]="imagePreview || staticURL + categoryData.image" alt="Product" />
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-primary"
+                (click)="fileInput.click()"
+                style="width: 100%; margin-top: var(--spacing-md)"
+              >
+                <i class="fas fa-upload"></i> Update Image
+              </button>
+
+              <input
+                #fileInput
+                type="file"
+                accept="image/*"
+                (change)="onFileChange($event)"
+                style="display: none"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="product-details-right">
+        <!-- Basic Information -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <i class="fas fa-info-circle"></i>
+              Basic Information
+            </h3>
+          </div>
+          <div style="padding: var(--spacing-lg)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Category Name <span style="color: #ef4444">*</span></label>
+                <input
+                  type="text"
+                  id="productNameInline"
+                  placeholder="Enter product name"
+                  formControlName="name"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>SubCategory Name</th>
+          <th>Status</th>
+          <th>Actions</th>
+          <th (click)="addSubCategory(categoryData._id)"><i class="fa-solid fa-plus"></i></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (subCategory of categoryData.subcategories; track subCategory) {
+          <tr>
+            <td>
+              <strong>{{ subCategory.name }}</strong>
+            </td>
+            <td>
+              @if (subCategory.isDeleted === false) {
+                <span class="badge badge-success">Active</span>
+              } @else {
+                <span class="badge badge-success">UnActive</span>
+              }
+            </td>
+            <td>
+              <div class="table-actions">
+                <button class="action-btn edit" (click)="editSubCategory(subCategory.slug)">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="action-btn delete" (click)="deleteSubCategory(subCategory.slug)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

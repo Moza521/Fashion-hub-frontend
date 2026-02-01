@@ -1,0 +1,95 @@
+<!-- Cart Container -->
+<div class="cart-container">
+  <h1>Shopping Cart</h1>
+
+  <div class="cart-layout">
+    <!-- Cart Items -->
+    <div class="cart-items-section">
+      <div id="cartItemsContainer">
+        @for (item of cartData.items; track item) {
+          <div class="cart-item">
+            <div class="cart-item-image">
+              <img [src]="staticURl + item.productId.imgURI" alt="Casual Cotton T-Shirt" />
+            </div>
+            <div class="cart-item-details">
+              <div class="cart-item-title">{{ item.productId.name }}</div>
+              <div class="cart-item-price">${{ item.priceAtAdded }}</div>
+              <p>Color: {{ item.color }} | Size: {{ item.size }}</p>
+              <br />
+              @if (item.priceChanged) {
+                <div class="cart-item-meta badge-warning">
+                  Price Changed To ${{ item.productId.price }}
+                </div>
+                <button class="apply-coupon-btn" (click)="updateCartPrice(item)">Accept</button>
+                <button class="apply-coupon-btn" (click)="removeItem(item.productId._id)">
+                  Reject
+                </button>
+              }
+            </div>
+            <div class="cart-item-quantity">
+              <button class="quantity-btn" (click)="decreaseQuantity(item)">
+                <i class="fas fa-minus"></i>
+              </button>
+              <span class="quantity-value">{{ item.quantity }}</span>
+              <button class="quantity-btn" (click)="increaseQuantity(item)">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+            <button class="remove-item-btn" (click)="removeItem(item.productId._id)">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        }
+      </div>
+
+      @if (!cartData || cartData.items.length === 0) {
+        <div class="empty-cart" id="emptyCart">
+          <i class="fas fa-shopping-cart"></i>
+          <h2>Your cart is empty</h2>
+          <p>Add some items to get started!</p>
+          <a routerLink="/home" class="btn btn-primary" style="margin-top: var(--spacing-lg)">
+            Continue Shopping
+          </a>
+        </div>
+      }
+    </div>
+
+    <!-- Cart Summary -->
+    @if (cartData.items.length !== 0) {
+      <div class="cart-summary-card" id="cartSummary">
+        <h3>Order Summary</h3>
+
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span id="subtotal">{{ totalPrice | currency: 'USD' : 'symbol' : '1.2-2' }}</span>
+        </div>
+
+        @if (totalPrice >= 1000) {
+          <div class="summary-row">
+            <span>Shipping:</span>
+            <span id="shipping">Free Shipping</span>
+          </div>
+        } @else {
+          <div class="summary-row">
+            <span>Shipping:</span>
+            <span id="shipping">$10.00</span>
+          </div>
+        }
+
+        @if (totalPrice < 1000) {
+          <div class="summary-row total">
+            <span>Total:</span>
+            <span id="total">{{ totalPrice + 10 | currency: 'USD' : 'symbol' : '1.2-2' }}</span>
+          </div>
+        } @else {
+          <div class="summary-row total">
+            <span>Total:</span>
+            <span id="total">{{ totalPrice | currency: 'USD' : 'symbol' : '1.2-2' }}</span>
+          </div>
+        }
+
+        <button class="checkout-btn" (click)="checkout()">Proceed to Checkout</button>
+      </div>
+    }
+  </div>
+</div>

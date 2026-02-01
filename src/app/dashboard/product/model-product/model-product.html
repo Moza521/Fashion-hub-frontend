@@ -1,0 +1,217 @@
+<section id="product-details-section" class="content-section">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <button class="back-btn-inline" routerLink="/dashboard/products">
+          <i class="fas fa-arrow-left"></i>
+          <span>Back to Products</span>
+        </button>
+        <h1>Product Details</h1>
+        <div class="breadcrumb">
+          <a href="#dashboard">Home</a>
+          <span>/</span>
+          <a href="#products">Products</a>
+          <span>/</span>
+          <span>Product Details</span>
+        </div>
+      </div>
+      <div class="header-actions-inline">
+        <button class="btn btn-secondary" (click)="onSaveUpdate()">
+          <i class="fas fa-save"></i>
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+  <form [formGroup]="myForm">
+    <div class="product-details-grid">
+      <!-- Left Column -->
+      <div class="product-details-left">
+        <!-- Product Image Section -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <i class="fas fa-image"></i>
+              Product Image
+            </h3>
+          </div>
+          <div style="padding: var(--spacing-lg)">
+            <div class="product-image-display-inline">
+              <div class="image-placeholder-inline">
+                <img [src]="imagePreview || staticURL + productToEdit.imgURI" alt="Product" />
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-primary"
+                (click)="fileInput.click()"
+                style="width: 100%; margin-top: var(--spacing-md)"
+              >
+                <i class="fas fa-upload"></i> Update Image
+              </button>
+
+              <input
+                #fileInput
+                type="file"
+                (change)="onFileChange($event)"
+                accept="image/*"
+                style="display: none"
+              />
+            </div>
+          </div>
+        </div>
+        <!-- Pricing & Stock -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <i class="fas fa-dollar-sign"></i>
+              Pricing & Stock
+            </h3>
+          </div>
+          <div style="padding: var(--spacing-lg)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Price <span style="color: #ef4444">*</span></label>
+                <input
+                  type="number"
+                  id="productPriceInline"
+                  placeholder="0.00"
+                  step="0.01"
+                  min="0"
+                  formControlName="price"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Stock Quantity <span style="color: #ef4444">*</span></label>
+                <input
+                  type="number"
+                  id="productStockInline"
+                  placeholder="0"
+                  [value]="productToEdit.stock"
+                  min="0"
+                  formControlName="stock"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Sold Time</label>
+                <input type="text" id="productStockInline" [value]="productToEdit.sold" disabled />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="product-details-right">
+        <!-- Basic Information -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <i class="fas fa-info-circle"></i>
+              Basic Information
+            </h3>
+          </div>
+          <div style="padding: var(--spacing-lg)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Product Name <span style="color: #ef4444">*</span></label>
+                <input
+                  type="text"
+                  id="productNameInline"
+                  placeholder="Enter product name"
+                  formControlName="name"
+                />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Category <span style="color: #ef4444">*</span></label>
+                <select formControlName="category">
+                  <option value="" disabled>Select Category</option>
+
+                  @for (cat of categoryData; track cat._id) {
+                    <option [value]="cat._id">{{ cat.name }}</option>
+                  } @empty {
+                    <option disabled>No categories found</option>
+                  }
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Subcategory</label>
+                <select formControlName="subCategory">
+                  <option value="" disabled>Select Subcategory</option>
+
+                  @for (sub of subCategoryData; track sub._id) {
+                    <option [value]="sub._id">{{ sub.name }}</option>
+                  } @empty {
+                    <option disabled>Please select a category first</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              <textarea
+                id="productDescriptionInline"
+                rows="4"
+                placeholder="Enter product description"
+                formControlName="description"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div
+            class="card-header"
+            style="display: flex; justify-content: space-between; align-items: center"
+          >
+            <h3 class="card-title"><i class="fas fa-boxes"></i> Inventory & Variants</h3>
+            <button type="button" class="btn btn-sm btn-secondary" (click)="addVariant()">
+              <i class="fas fa-plus"></i> Add Variant
+            </button>
+          </div>
+
+          <div style="padding: var(--spacing-lg)" formArrayName="variants">
+            @for (v of variants.controls; track $index) {
+              <div
+                [formGroupName]="$index"
+                class="variant-edit-row"
+                style="display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-end"
+              >
+                <div class="form-group" style="flex: 2">
+                  <label>Color</label>
+                  <input type="text" formControlName="color" class="form-control" />
+                </div>
+                <div class="form-group" style="flex: 1">
+                  <label>Size</label>
+                  <input type="text" formControlName="size" class="form-control" />
+                </div>
+                <div class="form-group" style="flex: 1">
+                  <label>Qty</label>
+                  <input type="number" formControlName="numOfStock" class="form-control" />
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-danger"
+                  (click)="removeVariant($index)"
+                  style="height: 40px; padding: 0 15px"
+                >
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>

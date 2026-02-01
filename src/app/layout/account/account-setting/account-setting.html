@@ -1,0 +1,46 @@
+<div class="account-section" id="settings">
+  <div class="section-card">
+    <div class="section-header">
+      <h2 class="section-title">Account Settings</h2>
+    </div>
+
+    <form [formGroup]="passwordForm" (ngSubmit)="onUpdatePassword()" class="profile-form">
+      <div class="form-field full-width">
+        <label>Current Password</label>
+        <input
+          type="password"
+          formControlName="currentPassword"
+          placeholder="Enter current password"
+        />
+      </div>
+      <br>
+
+      <div class="form-field">
+        <label>New Password</label>
+        <input type="password" formControlName="newPassword" placeholder="Enter new password" />
+      </div>
+      <br>
+
+      <div class="form-field">
+        <label>Confirm Password</label>
+        <input
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Confirm new password"
+        />
+      </div>
+
+      @if (passwordForm.hasError('mismatch') && passwordForm.get('confirmPassword')?.touched) {
+        <small style="color: red; display: block; margin-bottom: 10px"
+          >Passwords do not match!</small
+        >
+      }
+      <br>
+      <div class="">
+        <button type="submit" class="btn btn-primary" [disabled]="passwordForm.invalid">
+          Update Password
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

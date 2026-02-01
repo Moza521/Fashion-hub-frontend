@@ -1,0 +1,68 @@
+<!-- Orders Section -->
+<div class="account-section" id="orders">
+  <div class="section-card">
+    <div class="section-header">
+      <h2 class="section-title">Order History</h2>
+    </div>
+
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Date</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (data of orderData; track data) {
+          <tr>
+            <td>{{ data._id | slice: 0 : 9 }}</td>
+            <td>{{ data.purchasedAt | date }}</td>
+            <td>${{ data.totalPrice | currency: 'USD' : 'symbol' : '1.2-2' }}</td>
+            @if (data.status === 'cancelled') {
+              <td>
+                <span class="order-status cancelled">{{ data.status }}</span>
+              </td>
+            } @else if (data.returnRequest.isRequested && data.returnRequest.status === 'pending') {
+              <td>
+                <span class="order-status processing">Returned Request Pending</span>
+              </td>
+            } @else if (
+              data.returnRequest.isRequested && data.returnRequest.status === 'approved'
+            ) {
+              <td>
+                <span class="order-status delivered">Returned Request Approved</span>
+              </td>
+            } @else if (data.returnRequest.isRequested && data.returnRequest.status === 'rejected') {
+              <td>
+                <span class="order-status cancelled">Returned Request Rejected</span>
+              </td>
+            } @else if (data.status === 'received') {
+              <td>
+                <span class="order-status delivered">{{ data.status }}</span>
+              </td>
+            } @else if (data.status === 'refused') {
+              <td>
+                <span class="order-status cancelled">{{ data.status }}</span>
+              </td>
+            } @else {
+              <td>
+                <span class="order-status processing">{{ data.status }}</span>
+              </td>
+            }
+            <td>
+              <div class="order-actions">
+                <button class="order-action-btn" (click)="openOrder(data._id)">View</button>
+                @if (data.status === 'pending' || data.status === 'processing') {
+                  <button class="order-action-btn" (click)="cancel(data._id)">Cancel</button>
+                }
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

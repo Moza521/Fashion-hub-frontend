@@ -1,0 +1,119 @@
+<!-- Product Details Container -->
+<div class="product-details-container">
+  <div class="product-main">
+    <!-- Image Gallery -->
+    <div class="product-gallery">
+      <img [src]="staticURL + myProduct.imgURI" alt="Product" class="main-image" id="mainImage" />
+    </div>
+
+    <!-- Product Info -->
+    <div class="product-details-info">
+      <h1 id="productTitle">{{ myProduct.name }}</h1>
+
+      <div class="product-meta">
+        @if (myProduct.stock > 3) {
+          <span class="badge badge-success">In Stock</span>
+        } @else if (myProduct.stock < 3 && myProduct.stock > 0) {
+          <span class="badge badge-warning">Only {{ myProduct.stock }} Items In Stock</span>
+        } @else {
+          <span class="badge badge-danger">Out Of Stock</span>
+        }
+      </div>
+
+      <div class="product-price-large" id="productPrice">${{ myProduct.price }}</div>
+
+      <p class="product-description">
+        {{ myProduct.description }}
+      </p>
+
+      <div class="selector-group">
+        <label class="selector-label">Color:</label>
+        <div class="size-selector">
+          @for (color of uniqueColors; track color) {
+            <div
+              class="size-choice"
+              [class.active]="selectedColor === color"
+              (click)="selectColor(color)"
+            >
+              {{ color }}
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="selector-group" *ngIf="selectedColor">
+        <label class="selector-label">Size:</label>
+        <div class="size-selector">
+          @for (size of availableSizes; track size) {
+            <div
+              class="size-choice"
+              [class.active]="selectedSize === size"
+              (click)="selectSize(size)"
+            >
+              {{ size }}
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Quantity Selector -->
+      <div class="quantity-selector">
+        <label class="selector-label">Quantity:</label>
+        <div class="quantity-controls">
+          <button class="quantity-btn" (click)="decreaseQuantity()">
+            <i class="fas fa-minus"></i>
+          </button>
+          <span class="quantity-value" id="quantity">{{ quantity }}</span>
+          <button class="quantity-btn" (click)="increaseQuantity()">
+            <i class="fas fa-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="product-actions">
+        <button class="add-to-cart-btn" (click)="addToCart(myProduct._id)">
+          <i class="fas fa-shopping-cart"></i> Add to Cart
+        </button>
+        <button class="wishlist-btn">
+          <i class="far fa-heart"></i>
+        </button>
+      </div>
+
+      <!-- Product Features -->
+      <div class="product-features">
+        <div class="feature-item">
+          <i class="fas fa-truck feature-icon"></i>
+          <div class="feature-text">
+            <h4>Free Shipping</h4>
+            <p>On orders over $50</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-undo feature-icon"></i>
+          <div class="feature-text">
+            <h4>Easy Returns</h4>
+            <p>14-day return policy</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-shield-alt feature-icon"></i>
+          <div class="feature-text">
+            <h4>Secure Payment</h4>
+            <p>100% secure checkout</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <div class="related-products">
+    <h2>You May Also Like</h2>
+    <div class="product-grid" id="relatedProducts">
+      @for (product of relatedProducts; track product) {
+        <app-product [myProducts]="product"></app-product>
+      }
+    </div>
+  </div>
+</div>

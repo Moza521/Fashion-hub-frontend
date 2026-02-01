@@ -1,0 +1,57 @@
+<!-- Collection Container -->
+<div class="collection-container">
+  <div class="collection-header">
+    <h1 class="collection-title">Best Collection</h1>
+    <p class="collection-subtitle">Discover the latest fashion trends</p>
+  </div>
+
+  <div class="collection-layout">
+    <!-- Filters Sidebar -->
+    <aside class="filters-sidebar" id="filtersSidebar">
+      <button class="filters-close" id="filtersClose">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="filters-header">
+        <h3>Filters</h3>
+      </div>
+
+      <!-- Active Filters -->
+      <div class="active-filters" id="activeFilters"></div>
+
+      <!-- Category Filter -->
+      <div class="filter-group">
+        <h4 class="filter-title">Category</h4>
+        <div class="filter-options">
+          @for (subCategory of mySubCategories; track subCategory) {
+            <div class="filter-option">
+              <input
+                type="checkbox"
+                [id]="subCategory.slug"
+                [value]="subCategory._id"
+                [checked]="selectedSubCategory === subCategory._id"
+                (change)="onFilterChange($event)"
+                class="category-filter"
+              />
+
+              <label [for]="subCategory.slug">{{ subCategory.name }}</label>
+            </div>
+          }
+          <!-- <button (click)="onFilterChange($event)">
+            <div class="size-option" data-size="S">S</div>
+          </button> -->
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Products Section -->
+    <main class="products-section">
+      <div class="product-grid" id="productsGrid">
+        @for (product of myProducts; track product) {
+          <app-product [myProducts]="product"></app-product>
+        }
+      </div>
+    </main>
+  </div>
+</div>

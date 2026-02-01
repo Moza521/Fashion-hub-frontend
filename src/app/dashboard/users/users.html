@@ -1,0 +1,68 @@
+<section id="users-section" class="content-section active">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <h1>Users</h1>
+        <div class="breadcrumb">
+          <a href="#">Home</a>
+          <span>/</span>
+          <span>Users</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" routerLink="/dashboard/addAdmin">
+        <i class="fas fa-user-plus"></i>
+        Add Admin
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">All Users</h3>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>role</th>
+            <th>Status</th>
+            <th>Joined</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of userData; track user) {
+            <tr>
+              <td>
+                <div class="user-details">
+                  <h4>{{ user.name }}</h4>
+                </div>
+              </td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.mobile[0] }}</td>
+              <td>{{ user.role }}</td>
+              @if (user.isDeleted === false) {
+                <td><span class="badge badge-success">Active</span></td>
+              }
+              <td>{{ user.createdAt | date }}</td>
+              <td>
+                <div class="table-actions">
+                  <button class="action-btn" (click)="edit(user)">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="action-btn delete" (click)="deletedUser(user._id)">
+                    <i class="fas fa-ban"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

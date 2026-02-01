@@ -1,0 +1,15 @@
+<a [routerLink]="'/product/' + myProducts.slug">
+  <div class="product-card">
+    <img
+      [src]="staticURL + myProducts.imgURI"
+      [alt]="myProducts.name"
+      alt="Silk Blouse"
+      class="product-image"
+    />
+    <div class="product-info">
+      <div class="product-category">Tops</div>
+      <h3 class="product-name">{{ myProducts.name }}</h3>
+      <div class="product-price">{{ myProducts.price }}</div>
+    </div>
+  </div>
+</a>

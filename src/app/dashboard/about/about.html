@@ -1,0 +1,78 @@
+<section id="add-product-section" class="content-section">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <h1>Edit About</h1>
+        <div class="breadcrumb">
+          <a routerLink="/dashboard">Home</a>
+          <span>/</span>
+          <a routerLink="/dashboard/products">About</a>
+          <span>/</span>
+          <span>Edit About</span>
+        </div>
+      </div>
+      <div class="header-actions-inline">
+        <button class="btn btn-secondary" (click)="onSaveUpdate()">
+          <i class="fas fa-save"></i>
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <form [formGroup]="myForm">
+    <div class="product-details-grid">
+      <div class="product-details-left">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-image"></i> About Image</h3>
+          </div>
+          <div style="padding: var(--spacing-lg)">
+            <div class="product-image-display-inline">
+              <div class="image-placeholder-inline">
+                <img [src]="imagePreview || staticURL + aboutData[0].image" alt="Product" />
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-primary"
+                (click)="fileInput.click()"
+                style="width: 100%; margin-top: var(--spacing-md)"
+              >
+                <i class="fas fa-upload"></i> Update Image
+              </button>
+
+              <input
+                #fileInput
+                type="file"
+                (change)="onFileChange($event)"
+                accept="image/*"
+                style="display: none"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-details-right">
+        <div class="card">
+          <div style="padding: var(--spacing-lg)">
+            <div class="form-group">
+              <label> Title <span style="color: #ef4444">*</span></label>
+              <textarea type="text" rows="4" placeholder="About" formControlName="title"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              <textarea
+                rows="10"
+                placeholder="Describe your product..."
+                formControlName="description"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>

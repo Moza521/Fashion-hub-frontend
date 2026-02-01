@@ -1,0 +1,168 @@
+<section id="dashboard-section" class="content-section active">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <h1>Dashboard</h1>
+        <div class="breadcrumb">
+          <a href="#">Home</a>
+          <span>/</span>
+          <span>Dashboard</span>
+        </div>
+      </div>
+      <div
+        class="filter-section"
+        style="display: flex; gap: 15px; align-items: flex-end; margin-bottom: 20px"
+      >
+        <div class="filter-group">
+          <label>From:</label>
+          <input type="date" [(ngModel)]="start" class="form-control" />
+        </div>
+
+        <div class="filter-group">
+          <label>To:</label>
+          <input type="date" [(ngModel)]="end" class="form-control" />
+        </div>
+
+        <button class="btn btn-primary" (click)="applyFilter()">Apply Filter</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-header">
+        <div>
+          <div class="stat-value">{{ reportData.monthlySales[0].totalQuantity }}</div>
+          <div class="stat-label">Total Products</div>
+        </div>
+        <div class="stat-icon blue">
+          <i class="fas fa-shirt"></i>
+        </div>
+      </div>
+      <div class="stat-change negative">
+        <span>total Cancelled Items {{ reportData.monthlySales[0].totalCancelledItems }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-header">
+        <div>
+          <div class="stat-value">{{ reportData.overallStat[0].totalPurchases }}</div>
+          <div class="stat-label">Total Orders</div>
+        </div>
+        <div class="stat-icon green">
+          <i class="fas fa-shopping-bag"></i>
+        </div>
+      </div>
+      @if (
+        reportData.overallStat[0].cancelledOrdersCount >
+        reportData.overallStat[0].receivedOrdersCount
+      ) {
+        <div class="stat-change negative">
+          <span>Total Cancelled Order {{ reportData.overallStat[0].cancelledOrdersCount }}</span>
+        </div>
+      } @else {
+        <div class="stat-change positive">
+          <span>Total Received Order {{ reportData.overallStat[0].cancelledOrdersCount }}</span>
+        </div>
+      }
+      <div class="stat-change positive">
+        <span>Total Received Order {{ reportData.overallStat[0].receivedOrdersCount }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-header">
+        <div>
+          <div class="stat-value">{{ reportData.monthlySales[0].actualRevenue | currency }}</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+        <div class="stat-icon yellow">
+          <i class="fas fa-dollar-sign"></i>
+        </div>
+      </div>
+      <div class="stat-change negative">
+        <span>Lost Revenue {{ reportData.monthlySales[0].lostRevenue }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-header">
+        <div>
+          <div class="stat-value">{{ reportData.salesByUser[0].name }}</div>
+          <div class="stat-label">Top User</div>
+        </div>
+        <div class="stat-icon purple">
+          <i class="fas fa-users"></i>
+        </div>
+      </div>
+      @if (
+        reportData.salesByUser[0].totalOrdersCount -
+          reportData.salesByUser[0].successfulOrdersCount >
+        reportData.salesByUser[0].successfulOrdersCount
+      ) {
+        <div class="stat-change negative">
+          <span>Total Order {{ reportData.salesByUser[0].totalOrdersCount }}</span>
+        </div>
+      } @else {
+        <div class="stat-change positive">
+          <span>Total Order {{ reportData.salesByUser[0].totalOrdersCount }}</span>
+        </div>
+      }
+      <div class="stat-change positive">
+        <span>Successful Order {{ reportData.salesByUser[0].successfulOrdersCount }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Orders Table -->
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Recent Orders</h3>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Invoice #</th>
+            <th>Quantity</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (purchase of purchasesData; track purchase) {
+            <tr>
+              <td class="invoice-number">{{ purchase._id | slice: 0 : 9 }}</td>
+              <td>{{ purchase.units }} units</td>
+              <td class="purchase-amount">{{ purchase.totalPrice | currency }}</td>
+              <td class="purchase-date">{{ purchase.purchasedAt | date }}</td>
+              <td>
+                @if (!purchase.returnRequest.isRequested) {
+                  {{ purchase.status }}
+                }
+                @if (
+                  purchase.returnRequest.isRequested && purchase.returnRequest.status === 'pending'
+                ) {
+                  <span class="badge-danger">Returned Request</span>
+                } @else if (
+                  purchase.returnRequest.isRequested && purchase.returnRequest.status === 'approved'
+                ) {
+                  <span class="badge-success">Returned Approved</span>
+                } @else if (
+                  purchase.returnRequest.isRequested && purchase.returnRequest.status === 'rejected'
+                ) {
+                  <span class="badge-danger">Returned Rejected</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

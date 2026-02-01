@@ -1,0 +1,131 @@
+<!-- Add Admin Section -->
+<section id="add-admin-section" class="content-section">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <h1>Edit Admin</h1>
+      </div>
+    </div>
+  </div>
+  <div class="add-admin-grid">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Admin Information</h3>
+      </div>
+      <div class="card-body">
+        <form id="addAdminForm" (ngSubmit)="editAdmin()" [formGroup]="infoForm" class="admin-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adminFirstName">Full Name</label>
+              <input
+                type="text"
+                formControlName="name"
+                id="adminFirstName"
+                placeholder="Enter first name"
+                required
+              />
+            </div>
+          </div>
+          <br />
+          <div class="form-group">
+            <label for="adminEmail">Email Address</label>
+            <input
+              type="email"
+              formControlName="email"
+              id="adminEmail"
+              placeholder="admin@example.com"
+              required
+            />
+          </div>
+          <br />
+          <div class="form-group">
+            <label for="mobileNumber">Mobile Number</label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="mobileNumber"
+                class="form-input"
+                formControlName="mobile"
+                (keydown)="preventPrefixDelete($event)"
+                placeholder="+201xxxxxxxxx"
+              />
+            </div>
+            @if (infoForm.get('mobile')?.touched && infoForm.get('mobile')?.errors?.['pattern']) {
+              <small class="text-danger">Invalid Egyptian mobile number format.</small>
+            }
+          </div>
+          <br />
+
+          <div class="form-actions">
+            <button type="reset" class="btn btn-secondary">
+              <i class="fas fa-undo"></i>
+              Reset
+            </button>
+            <button type="submit" class="btn btn-primary" [disabled]="infoForm.invalid">
+              <i class="fas fa-user-plus"></i>
+              Update Admin
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Change Password</h3>
+      </div>
+      <div class="card-body">
+        <form
+          id="addAdminForm"
+          (ngSubmit)="updatePassword()"
+          [formGroup]="passwordForm"
+          class="admin-form"
+        >
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adminPassword">Currant Password</label>
+              <div class="password-input">
+                <input
+                  type="password"
+                  formControlName="currentPassword"
+                  id="adminPassword"
+                  placeholder="••••••••"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="adminPassword">New Password</label>
+              <div class="password-input">
+                <input
+                  type="password"
+                  formControlName="newPassword"
+                  id="adminPassword"
+                  placeholder="••••••••"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="adminConfirmPassword">Confirm Password</label>
+              <input
+                type="password"
+                formControlName="confirmPassword"
+                id="adminConfirmPassword"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+          </div>
+          <br />
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" [disabled]="passwordForm.invalid">
+              <i class="fas fa-user-plus"></i>
+              Update Password
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

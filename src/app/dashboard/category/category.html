@@ -1,0 +1,70 @@
+<section id="categories-section" class="content-section active">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <h1>Categories & Subcategories</h1>
+        <div class="breadcrumb">
+          <a href="#">Home</a>
+          <span>/</span>
+          <span>Categories</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" routerLink="/dashboard/addCategory">
+        <i class="fas fa-plus"></i>
+        Add New Category
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">All Categories</h3>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Category Name</th>
+            <th>Subcategories</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (category of categoryData; track category) {
+            <tr>
+              <td>
+                <strong>{{ category.name }}</strong>
+              </td>
+              <td>
+                <div class="subcategory-list">
+                  @for (subcategory of category.subcategories; track subcategory) {
+                    <span class="subcategory-tag">{{ subcategory.name }}</span>
+                  }
+                </div>
+              </td>
+              <td>
+                @if (category.isDeleted === false) {
+                  <span class="badge badge-success">Active</span>
+                } @else {
+                  <span class="badge badge-danger">UnActive</span>
+                }
+              </td>
+              <td>
+                <div class="table-actions">
+                  <button class="action-btn edit" (click)="editCategory(category.slug)">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button (click)="deleteCategory(category.slug)" class="action-btn delete">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

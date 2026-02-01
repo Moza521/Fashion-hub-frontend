@@ -1,0 +1,62 @@
+<section id="product-details-section" class="content-section">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <button class="back-btn-inline" routerLink="/dashboard/categories">
+          <i class="fas fa-arrow-left"></i>
+          <span>Back to FAQS</span>
+        </button>
+        <h1>Edit FAQ</h1>
+        <div class="breadcrumb">
+          <a routerLink="/dashboard">Home</a>
+          <span>/</span>
+          <a routerLink="/dashboard/categories">FAQS</a>
+          <span>/</span>
+          <span>Edit FAQ</span>
+        </div>
+      </div>
+      <div class="header-actions-inline">
+        <button class="btn btn-secondary" (click)="onEditFaq()">Save Update</button>
+      </div>
+    </div>
+  </div>
+  <form [formGroup]="myForm">
+    <div class="product-details-grid">
+      <!-- Right Column -->
+      <div class="product-details-right">
+        <!-- Basic Information -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <i class="fas fa-info-circle"></i>
+              Basic Information
+            </h3>
+          </div>
+          <div style="padding: var(--spacing-lg)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>question <span style="color: #ef4444">*</span></label>
+                <input
+                  type="text"
+                  id="productNameInline"
+                  placeholder="Enter product name"
+                  formControlName="question"
+                />
+              </div>
+              <div class="form-group">
+                <label>answer <span style="color: #ef4444">*</span></label>
+                <textarea
+                  type="text"
+                  id="productNameInline"
+                  placeholder="Enter product name"
+                  formControlName="answer"
+                  rows="4"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>

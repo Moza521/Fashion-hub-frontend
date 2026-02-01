@@ -1,0 +1,226 @@
+<!-- Checkout Container -->
+<div class="checkout-container">
+  <!-- Progress Steps -->
+  <div class="checkout-progress">
+    <div class="progress-step active completed">
+      <div class="step-icon">
+        <i class="fas fa-shopping-cart"></i>
+      </div>
+      <div class="step-info">
+        <h4>Cart</h4>
+        <p>Review Items</p>
+      </div>
+    </div>
+    <div class="progress-line active"></div>
+    <div class="progress-step active">
+      <div class="step-icon">
+        <i class="fas fa-truck"></i>
+      </div>
+      <div class="step-info">
+        <h4>Shipping</h4>
+        <p>Enter Details</p>
+      </div>
+    </div>
+    <div class="progress-line"></div>
+    <div class="progress-step">
+      <div class="step-icon">
+        <i class="fas fa-credit-card"></i>
+      </div>
+      <div class="step-info">
+        <h4>Payment</h4>
+        <p>Secure Payment</p>
+      </div>
+    </div>
+    <div class="progress-line"></div>
+    <div class="progress-step">
+      <div class="step-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <div class="step-info">
+        <h4>Complete</h4>
+        <p>Order Confirmed</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Checkout Content -->
+  <div class="checkout-content">
+    <!-- Left Column: Forms -->
+    <div class="checkout-forms">
+      <!-- Shipping Information -->
+      <div class="checkout-section">
+        <div class="section-header">
+          <h2><i class="fas fa-map-marker-alt"></i> Shipping Information</h2>
+        </div>
+        <form
+          class="checkout-form"
+          id="shippingForm"
+          [formGroup]="checkoutForm"
+          (ngSubmit)="createPurchase()"
+        >
+          <div class="form-group">
+            <label>Name <span class="required">*</span></label>
+            <input type="text" formControlName="name" placeholder="John" />
+          </div>
+
+          <div class="form-group">
+            <label>Email Address <span class="required">*</span></label>
+            <input type="email" formControlName="email" placeholder="john.doe@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label>Phone Number <span class="required">*</span></label>
+            <input type="tel" formControlName="mobile" placeholder="+20 " required="" />
+          </div>
+
+          <div class="form-group">
+            <label>Address Type <span class="required">*</span></label>
+            <input
+              type="text"
+              id="city"
+              formControlName="addressType"
+              placeholder="Home & office..."
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Governorate <span class="required">*</span></label>
+            <input
+              type="text"
+              id="city"
+              formControlName="governorate"
+              placeholder="Cairo"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>City <span class="required">*</span></label>
+            <input type="text" id="city" formControlName="city" placeholder="New York" required />
+          </div>
+
+          <div class="form-group">
+            <label>Street <span class="required">*</span></label>
+            <input
+              type="text"
+              id="address"
+              formControlName="street"
+              placeholder="123 Main Street"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Building <span class="required">*</span></label>
+            <input
+              type="text"
+              id="address"
+              formControlName="building"
+              placeholder="building number"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Floor <span class="required">*</span></label>
+            <input
+              type="text"
+              id="address"
+              formControlName="floor"
+              placeholder="floor number"
+              required
+            />
+          </div>
+        </form>
+      </div>
+
+      <!-- Payment Information -->
+      <div class="checkout-section">
+        <div class="section-header">
+          <h2><i class="fas fa-credit-card"></i> Payment Information</h2>
+        </div>
+
+        <div class="payment-methods">
+          <label class="payment-method active">
+            <input type="radio" name="payment" value="cash" />
+            <div class="method-content">
+              <i class="fas fa-money-bill-wave"></i>
+              <span>Cash on Delivery</span>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Order Summary -->
+    <div class="order-summary-wrapper">
+      <div class="order-summary">
+        <h2>Order Summary</h2>
+
+        <div class="summary-items" id="summaryItems">
+          <!-- Items will be loaded by JavaScript -->
+
+          @for (data of cartData; track data) {
+            <div class="summary-item">
+              <img [src]="staticURL + data.productId.imgURI" alt="Product" />
+              <div class="item-details">
+                <h4>{{ data.productId.name }}</h4>
+                <p class="item-variant">
+                  <small>Color: {{ data.color }} | Size: {{ data.size }}</small>
+                </p>
+                <p class="item-qty">Qty: {{ data.quantity }}</p>
+              </div>
+              <div class="item-price">
+                {{ data.priceAtAdded * data.quantity | currency: 'USD' : 'symbol' : '1.2-2' }}
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="promo-code">
+          <input type="text" placeholder="Enter promo code" id="promoCode" />
+          <button class="btn-apply" onclick="applyPromo()">Apply</button>
+        </div>
+
+        <div class="summary-totals">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span id="subtotal">{{ subtotal | currency: 'USD' : 'symbol' : '1.2-2' }}</span>
+          </div>
+
+          <div class="total-row">
+            <span>Shipping</span>
+            <span id="shippingCost">
+              @if (shippingCost === 0) {
+                <span class="free-shipping">Free</span>
+              } @else {
+                ${{ shippingCost }}
+              }
+            </span>
+          </div>
+
+          <div class="total-row grand-total">
+            <span>Total</span>
+            <span id="grandTotal">{{ grandTotal | currency: 'USD' : 'symbol' : '1.2-2' }}</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-checkout" (click)="createPurchase()">
+          <i class="fas fa-lock"></i> Place Order
+        </button>
+
+        <div class="security-badges">
+          <div class="badge">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secure Payment</span>
+          </div>
+          <div class="badge">
+            <i class="fas fa-undo"></i>
+            <span>Easy Returns</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

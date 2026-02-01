@@ -1,0 +1,25 @@
+<div class="account-section active" id="profile">
+  <div class="section-header">
+    <h2 class="section-title">Profile Information</h2>
+    <button class="btn btn-primary" (click)="onUpdate()" [disabled]="profileForm.invalid">
+      Save Changes
+    </button>
+  </div>
+
+  <form [formGroup]="profileForm" class="profile-form">
+    <div class="form-field full-width">
+      <label>Full Name</label>
+      <input type="text" formControlName="name" />
+    </div>
+
+    <div class="form-field full-width">
+      <label>Email Address</label>
+      <input type="email" formControlName="email" />
+    </div>
+
+    <div class="form-field full-width">
+      <label>Phone Number</label>
+      <input type="tel" formControlName="mobile" />
+    </div>
+  </form>
+</div>

@@ -1,0 +1,68 @@
+<!-- Address modal -->
+<div class="modal-overlay1 active" id="addressmodal">
+  <div class="address-modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">{{ isEditMode ? 'Edit Address' : 'Add New Address' }}</h2>
+      <a routerLink="/account/address">
+        <button class="modal-close">
+          <i class="fas fa-times"></i>
+        </button>
+      </a>
+    </div>
+
+    <div class="modal-body">
+      <form id="addressForm" class="address-form" (ngSubmit)="onSubmit()" [formGroup]="myForm">
+        <div class="address-form-field full-width">
+          <label>Address Label <span class="required">*</span></label>
+          <input type="text" id="streetAddress" placeholder="Home & Office" formControlName="addressType" />
+          <span class="error-message">Please enter an address label</span>
+        </div>
+        
+        <div class="address-form-field full-width">
+          <label>Governorate <span class="required">*</span></label>
+          <input type="text" id="streetAddress" placeholder="Governorate" formControlName="governorate" />
+          <span class="error-message">Please enter a Governorate</span>
+        </div>
+
+
+        <div class="address-form-field full-width">
+          <label>City <span class="required">*</span></label>
+          <input type="text" placeholder="Cairo" formControlName="city" />
+          @if (myForm.get('city')?.touched && myForm.get('city')?.invalid) {
+            <span class="error-message">Please enter city</span>
+          }
+        </div>
+
+        <div class="address-form-field full-width">
+          <label>Street Address <span class="required">*</span></label>
+          <input type="text" placeholder="123 Main Street" formControlName="street" />
+          @if (myForm.get('street')?.touched && myForm.get('street')?.invalid) {
+            <span class="error-message">Please enter street address</span>
+          }
+        </div>
+
+        <div class="address-form-field full-width">
+          <label>Building <span class="required">*</span></label>
+          <input type="text" id="streetAddress" placeholder="Building" formControlName="building" />
+          <span class="error-message">Please enter a building</span>
+        </div>
+        <div class="address-form-field full-width">
+          <label>floor <span class="required">*</span></label>
+          <input type="text" id="streetAddress" placeholder="Floor" formControlName="floor" />
+          <span class="error-message">Please enter a floor</span>
+        </div>
+        @if (isEditMode) {
+          <div class="checkbox-field">
+            <input type="checkbox" id="setDefault" formControlName="isDefault" />
+            <label for="setDefault">Set as default address</label>
+          </div>
+        }
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button type="submit" (click)="onSubmit()" class="btn btn-save" [disabled]="myForm.invalid">
+        {{ isEditMode ? 'Update Address' : 'Save Address' }}
+      </button>
+    </div>
+  </div>
+</div>

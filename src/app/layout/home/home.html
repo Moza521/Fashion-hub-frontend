@@ -1,0 +1,218 @@
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1 class="hero-title">Discover Latest Fashion Trends</h1>
+    <p class="hero-subtitle">Exclusive collection of modern fashion for men and women</p>
+    <div class="hero-buttons">
+      @for (category of myCategory; track category) {
+        @if (category.name === 'Men') {
+          <a [routerLink]="'/' + category._id + '/products'" class="hero-btn hero-btn-primary"
+            >Shop Men</a
+          >
+        } @else if (category.name === 'Women') {
+          <a [routerLink]="'/' + category._id + '/products'" class="hero-btn hero-btn-secondary"
+            >Shop Women</a
+          >
+        }
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Featured Categories -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Featured Categories</h2>
+      <p class="section-subtitle">Choose from a wide range of categories</p>
+    </div>
+
+    <div class="categories-grid">
+      @for (category of myCategory; track category) {
+        <div class="category-card">
+          <img [src]="staticURL + category.image" [alt]="category.name" />
+          <div class="category-overlay">
+            <h3>{{ category.name }}</h3>
+            <a [routerLink]="'/' + category._id + '/products'" class="category-btn">Shop Now</a>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Best Sellers - Men -->
+<section class="section" style="background: var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Best Sellers - Men</h2>
+      <p class="section-subtitle">Most popular products among our customers</p>
+    </div>
+    <div class="product-grid" id="bestSellers">
+      @if (myProducts) {
+        @for (product of myProducts.bestSellersForMen; track product) {
+          <app-product [myProducts]="product"></app-product>
+        }
+      }
+    </div>
+  </div>
+</section>
+
+<!-- New Arrivals - Men -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">New Arrivals - Men</h2>
+      <p class="section-subtitle">Latest products from men's collection</p>
+    </div>
+
+    <div class="product-grid" id="newArrivalsMen">
+      @if (myProducts) {
+        @for (product of myProducts.menNew; track product) {
+          <app-product [myProducts]="product"></app-product>
+        }
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Best Sellers - Women -->
+<section class="section" style="background: var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Best Sellers - Women</h2>
+      <p class="section-subtitle">Most popular products among our customers</p>
+    </div>
+    <div class="product-grid" id="bestSellers">
+      @if (myProducts) {
+        @for (product of myProducts.bestSellersForWomen; track product) {
+          <app-product [myProducts]="product"></app-product>
+        }
+      }
+    </div>
+  </div>
+</section>
+
+<!-- New Arrivals - Women -->
+<section class="section" style="background: var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">New Arrivals - Women</h2>
+      <p class="section-subtitle">Latest products from women's collection</p>
+    </div>
+
+    <div class="product-grid" id="newArrivalsWomen">
+      @if (myProducts) {
+        @for (product of myProducts.womenNew; track product) {
+          <app-product [myProducts]="product"></app-product>
+        }
+      }
+    </div>
+  </div>
+</section>
+
+<!-- About Section Preview -->
+<section class="section about-preview">
+  <div class="container">
+    <div class="story-content">
+      <div class="story-text">
+        <h2 class="section-title" style="text-align: left">Our Story</h2>
+        <p class="lead">
+          {{ aboutData[0].title }}
+        </p>
+        <p>
+          {{ aboutData[0].description }}
+        </p>
+        <a routerLink="/about" class="btn btn-primary mt-2">Discover More</a>
+      </div>
+      <div class="story-image">
+        <img
+          [src]="staticURL + aboutData[0].image"
+          alt="Our Store"
+          style="border-radius: var(--radius-lg); width: 100%"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section Preview -->
+<section class="section faq-preview" style="background: var(--bg-secondary)">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Common Questions</h2>
+      <p class="section-subtitle">Everything you need to know about our services</p>
+    </div>
+
+    <div class="faq-content" style="max-width: 800px; margin: 0 auto">
+      @for (faq of FaqData; track faq._id) {
+        <div class="faq-item" [class.active]="faq.isOpen">
+          <div class="faq-question" (click)="toggleFaq(faq)" style="cursor: pointer">
+            <h3>{{ faq.question }}</h3>
+            <i
+              class="fas"
+              [class.fa-chevron-down]="!faq.isOpen"
+              [class.fa-chevron-up]="faq.isOpen"
+            ></i>
+          </div>
+
+          <div class="faq-answer">
+            <p>{{ faq.answer }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-subtitle">Real feedback from our fashion community</p>
+    </div>
+
+    <div class="review-stats" style="grid-template-columns: repeat(3, 1fr); margin-top: 2rem">
+      @for (review of reviewsData; track review) {
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-user">
+              <div class="review-avatar">C</div>
+              <div class="review-user-info">
+                <h4>{{ review.user.name }}</h4>
+                <p>{{ review.user.email }}</p>
+              </div>
+            </div>
+          </div>
+          <p class="review-content">
+            {{ review.message }}
+          </p>
+          <div class="review-date">{{ review.createdAt | date }}</div>
+        </div>
+      }
+    </div>
+    <div class="add-review-container">
+      <div class="section-header">
+        <h2 class="section-title">Write a Review</h2>
+        <p class="section-subtitle">Share your experience with our community</p>
+      </div>
+
+      <form class="add-review-form" (ngSubmit)="createReview()" [formGroup]="myForm">
+        <div class="form-group">
+          <label for="reviewText">Your Review</label>
+          <textarea
+            id="reviewText"
+            rows="4"
+            placeholder="How was your experience?"
+            formControlName="message"
+          ></textarea>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary">Submit Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+<section id="cart-section" class="content-section active">
+  <div class="page-header">
+    <div class="page-title">
+      <div>
+        <h1>Shopping Cart</h1>
+        <div class="breadcrumb">
+          <a href="#">Home</a>
+          <span>/</span>
+          <span>Shopping Cart</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Abandoned Carts</h3>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Email</th>
+            <th>Products</th>
+            <th>Value</th>
+            <th>CreatedAt</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cart of cartData; track cart) {
+            <tr>
+              @if (cart.userId === null) {
+                <td>Guest</td>
+              } @else {
+                <td>{{ cart.userId.name }}</td>
+              }
+              <td>{{ cart.userId.email }}</td>
+              <td>{{ getTotalItemsCount() }}</td>
+              <td class="cart-total">${{ getTotalPrice() }}</td>
+              <td class="cart-time">{{ cart.createdAt | date: 'MMM d, y, h:mm a' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
